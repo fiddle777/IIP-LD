@@ -7,7 +7,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import org.osmdroid.config.Configuration;
-import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
+import org.osmdroid.tileprovider.tilesource.XYTileSource;
 import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.MapView;
 import org.osmdroid.views.overlay.Marker;
@@ -19,15 +19,18 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // OpenStreetMap asks every app to identify itself, so we send our app's name.
-        Configuration.getInstance().setUserAgentValue(getPackageName());
+        // OpenStreetMap asks every app to identify itself with a clear name,
+        // otherwise its servers refuse the map pictures (error 403).
+        Configuration.getInstance().setUserAgentValue("IIP-LD9/1.0 (" + getPackageName() + ")");
         // Folder where downloaded map pictures are kept, so they load faster next time.
         Configuration.getInstance().setOsmdroidTileCache(getDir("osm_tiles", MODE_PRIVATE));
         setContentView(R.layout.activity_main);
 
         map = findViewById(R.id.map);
-        // Use the standard OpenStreetMap map pictures.
-        map.setTileSource(TileSourceFactory.MAPNIK);
+        // Where to download the map pictures from: OpenStreetMap's server,
+        // zoom levels 0-19, 256x256 px PNG pictures.
+        map.setTileSource(new XYTileSource("OpenStreetMap", 0, 19, 256, ".png",
+                new String[]{"https://tile.openstreetmap.org/"}));
         // Allow pinch-to-zoom with two fingers.
         map.setMultiTouchControls(true);
         // Start zoomed out a bit, centred on Kaunas (latitude 54.8985, longitude 23.9036).
