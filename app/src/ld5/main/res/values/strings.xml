@@ -1,9 +1,5 @@
 <resources>
     <string name="app_name">LD5</string>
-    <string name="a_title">Raidės A(a) paieškos fragmentas</string>
-    <string name="stats_title">Teksto statistikos fragmentas</string>
-    <string name="a_result">Šiame tekste yra %1$d A(a) raidės.</string>
-    <string name="stats_result">Teksto ilgis: %1$d simbolių\nBalsių: %2$d\nDidžiųjų raidžių: %3$d\nMažųjų raidžių: %4$d</string>
     <string-array name="phrases">
         <item>Tekstas su A raidėmis</item>
         <item>Be ieškomo simbolio</item>

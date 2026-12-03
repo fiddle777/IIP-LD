@@ -5,6 +5,7 @@ import android.view.View;
 import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
+
 public class TextStatsFragment extends Fragment {
     // Uses the same result layout as LetterAFragment (fragment_result.xml).
     public TextStatsFragment() {
@@ -15,9 +16,9 @@ public class TextStatsFragment extends Fragment {
     public void onViewCreated(View view, Bundle savedInstanceState) {
         // Get the phrase that TextListFragment put in the arguments Bundle.
         String text = requireArguments().getString("text");
-        // Spaces count toward the length, but only letters count toward either case.
-        // These are the Lithuanian vowels: a ą e ę ė i į y o u ų ū (written as unicode codes).
-        String vowelLetters = "a\u0105e\u0119\u0117i\u012fyou\u0173\u016b";
+
+        // The Lithuanian vowels.
+        String vowelLetters = "aąeęėiįyouųū";
         int vowels = 0;
         int uppercase = 0;
         int lowercase = 0;
@@ -36,10 +37,12 @@ public class TextStatsFragment extends Fragment {
             }
         }
 
-        // Show the title and all 4 numbers (they fill %1$d..%4$d in strings.xml).
         TextView title = view.findViewById(R.id.result_title);
         TextView details = view.findViewById(R.id.result_details);
-        title.setText(R.string.stats_title);
-        details.setText(getString(R.string.stats_result, text.length(), vowels, uppercase, lowercase));
+        title.setText("Teksto statistikos fragmentas");
+        details.setText("Teksto ilgis: " + text.length() + " simbolių\n"
+                + "Balsių: " + vowels + "\n"
+                + "Didžiųjų raidžių: " + uppercase + "\n"
+                + "Mažųjų raidžių: " + lowercase);
     }
 }

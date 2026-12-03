@@ -23,7 +23,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/longitude"
-            android:inputType="textNoSuggestions"
+            android:inputType="numberDecimal|numberSigned"
             android:singleLine="true" />
 
         <EditText
@@ -32,7 +32,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/latitude"
-            android:inputType="textNoSuggestions"
+            android:inputType="numberDecimal|numberSigned"
             android:singleLine="true" />
     </LinearLayout>
 

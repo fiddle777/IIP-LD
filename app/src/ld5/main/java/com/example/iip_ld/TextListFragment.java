@@ -17,30 +17,30 @@ public class TextListFragment extends Fragment {
     @Override
     public void onViewCreated(View view, Bundle savedInstanceState) {
         ListView list = view.findViewById(R.id.text_list);
-        // Read the phrases from strings.xml (<string-array name="phrases">).
+        // Read the phrases from strings.xml and show one per row (same Adapter idea as LD3).
         String[] phrases = getResources().getStringArray(R.array.phrases);
-        // The Adapter turns each string into one row of the list.
         list.setAdapter(new ArrayAdapter<>(requireContext(), android.R.layout.simple_list_item_1, phrases));
 
         // What happens when a row is tapped. "position" = which row (0, 1, 2...).
         list.setOnItemClickListener((parent, row, position, id) -> {
             String text = phrases[position];
 
-            // Choose the result fragment and pass it the selected phrase.
+            // Choose the result fragment.
             Fragment result;
             if (text.contains("A") || text.contains("a")) {
                 result = new LetterAFragment();     // has an A -> count the A letters
             } else {
                 result = new TextStatsFragment();   // no A -> show text statistics
             }
-            // A Bundle is a small "bag" of data. We put the phrase in it under the name "text".
+            // Give the phrase to the fragment. A Bundle is a small "bag" of data;
+            // each fragment keeps its own bag, so Back shows the right old result.
             Bundle arguments = new Bundle();
             arguments.putString("text", text);
             result.setArguments(arguments);
 
-            // Replace only the result panel. Each tap adds one step for Android Back.
-            // (addToBackStack means pressing Back shows the previous result again.)
-            getParentFragmentManager().beginTransaction()
+            // Put the result fragment in the bottom box.
+            // addToBackStack: pressing Back shows the previous result again.
+            requireActivity().getSupportFragmentManager().beginTransaction()
                     .replace(R.id.result_container, result)
                     .addToBackStack(null)
                     .commit();
